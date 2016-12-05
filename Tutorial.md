@@ -225,7 +225,7 @@ img.zoey {
 }
  ```
  
- ## make it do stuff
+## make it do stuff
  
 Alright, let's add some functionality to this app. We can start by adding new tasks to the existing list. To do this, we'll need a `save` method and an input in the template that will capture the user's response. 
 
