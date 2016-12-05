@@ -171,7 +171,7 @@ Let's go back to our template and try to see our tasks. To do this, we'll use he
  
  `bower install bootstrap`
  
- Find the css file and import bootstrap by adding `@import "bootstrap"` to the top of the file. Paste this below the import to give a little more styling, feel free to change it and make it your own.
+Paste this to give a little more styling, feel free to change it and make it your own.
  
  ```
  <!--- app/styles/app.css ---> 
