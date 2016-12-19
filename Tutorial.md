@@ -13,13 +13,13 @@ PhantomJS
 
 ## create the app
 
-The nice thing about ember is that it generates files for you when you `ember new` so that you don't have to worry about setting up your application structure. So let's go ahead and create the ember app:
+The nice thing about ember is that it generates files for you when you `ember new` so that you don't have to worry about setting up your application structure. What exactly does that mean? Well normally you'd have to create your own tests, create a router, controller, template, download a linter and choose an asset pipeline amongst other things. Instead, Ember is nice to us beginners & takes lots of the guessing out of the picture and sets us up with everything we need to get started including livereload development server- every time you make a change in your file(s) your browser will reload automatically so you don't need to constantly kill & restart your server. If you're curious about what else `ember new` does, I recommend reading the [ember docs](https://guides.emberjs.com/v2.10.0/getting-started/quick-start/). So let's go ahead and create the ember app:
 
 ```
 ember new to-do-list
 ```
 
-In the router we'll refer to our default index route:
+Each page will have its own route, these routes are mapped in the router. In the router we'll refer to our default index route:
 
 ```
 <!--- app/router.js ---> 
@@ -29,7 +29,7 @@ Router.map(function() {
 });
 ```
 
-So now if we visit `localhost: 4200` we should see our index page however we have no template so we won't exactly see anything. Let's generate that:
+Note: we don't need to generate an index route because it's already exists so instead of saying `'/index'` in the router we can just define it as `'/'` because it is implied as the index. So now if we visit `localhost: 4200` we should see our index page however we have no template. Let's generate that:
 
 `ember g template application`
 
@@ -73,8 +73,7 @@ Refresh the page and make sure the title `Ember To Do List` shows up.
 
 ## let's see some tasks
 
-We know that when we visit`'/'`- this is the index or application route. We should generate that route and describe our model hook. We want to see some "to dos" or "tasks" in our app. We could add this data in our route but I'd like to use Ember-data and not just push objects onto an array. Instead I want to be able to edit and delete these tasks so it makes sense to move the data out of the route and into its own model:
-
+We know that when we visit`'/'`- this is the index or application route. We should describe our model hook. We want to see some "to dos" or "tasks" in our app. We could add this data in our route but I'd like to use Ember-data and not just push objects onto an array. Instead I want to be able to edit and delete these tasks so it makes sense to move the data out of the route and into its own model:
 
 `ember g model task`
 
@@ -89,13 +88,13 @@ export default DS.Model.extend({
    isDone: DS.attr('boolean', { defaultValue: false })
  });
  ```
-Our fixture data, the set of tasks we'd like to start off with and their values, would be in our route. But as I mentioned before, I'd like to use Ember data and save these tasks on the "server". I want to see my requests changing when I edit or remove a task. To do this we need to use the Ember-cli Mirage addon to stub out the server since don't really have an API to make requests to.
+Our fixture data, the set of tasks we'd like to start off with and their values, would be in our route. But as I mentioned before, I'd like to use Ember data and save these tasks on the "server". I want to see my requests changing when I edit or remove a task. To do this we need to use the [Ember-cli Mirage](https://github.com/samselikoff/ember-cli-mirage) addon to stub out the server since don't really have an API to make requests to. If you're unfamiliar with this concept, Mirage is a client-side server that you can use to build, test your app, and simulates an API server.
 
 Let's go to our terminal and get mirage for our app:
 
 `ember install ember-mirage`
 
-Now let's add the model hook inside the task route:
+Now let's add the model hook inside the task route. This tells the route what model to render for that route, the output is set as the [model in the controller](https://guides.emberjs.com/v2.10.0/routing/specifying-a-routes-model/). The template doesn't have access to the route but it has access to the model through the controller. 
 
 ```
 <!--- routes/application.js ---> 
@@ -140,7 +139,7 @@ Inside of our `mirage/config.js` let's add:
 
 `this.resource('task');`
 
-`Resource` is pretty nifty as it handles `GET`, `PATCH`, `POST`, `PUT`, and `DELETE` for you. Lastly, let's load our fixtures by adding in our `mirage/scenarios/default.js`:
+`Resource` is pretty nifty as it handles `GET`, `PATCH`, `POST`, `PUT`, and `DELETE` for you, you can read more about other mirage shorthands [here](http://www.ember-cli-mirage.com/docs/v0.2.x/shorthands/). Lastly, let's load our fixtures by adding in our `mirage/scenarios/default.js`:
 
 `server.loadFixtures('tasks');`
 
@@ -167,11 +166,11 @@ Let's go back to our template and try to see our tasks. To do this, we'll use he
   </div>
 </div>
  ```
- Now we should see a nice list of the tasks we saved in our fixtures file. It might not look pretty and we don't want to spend time wrangling CSS so let's install bootstrap so that the classes I added in the boilerplate will render prettier things.
+What that each block is doing is providing the array to loop over, in this case the model and returns each object 'as' a `|variable name|`. The variable name doesn't need to match the name of your object, it can be whatever you feel like referring to in the template. Now we should see a nice list of the tasks we saved in our fixtures file. It might not look pretty and we don't want to spend time wrangling CSS so let's install bootstrap so that the classes I added in the boilerplate will render prettier things.
  
  `bower install bootstrap`
  
-Paste this to give a little more styling, feel free to change it and make it your own.
+This will add an `import` in your `ember-cli-build.js`. Paste this to give a little more styling, feel free to change it and make it your own.
  
  ```
  <!--- app/styles/app.css ---> 
@@ -228,11 +227,8 @@ img.zoey {
 ## make it do stuff
  
 Alright, let's add some functionality to this app. We can start by adding new tasks to the existing list. To do this, we'll need a `save` method and an input in the template that will capture the user's response. 
-
  
-We can add inputs using helpers in the template and call `save` when the user clicks the submit button. We'll be using a route-action addon which lets us bubble up the action to the route. Let's install ember-route-action-helper and modify our template. 
-
-//Need explanation as to why addon was necessary if action wasn't inside route// 
+We can add inputs using helpers in the template and call `save` when the user clicks the submit button. We'll be using a [route-action addon](https://github.com/DockYard/ember-route-action-helper) which lets us bubble up the action to the route. Why am I creating actions in the route and not the controller? Any type of data manipulation like saving or editing an item should happen in the route. Let's install ember-route-action-helper and modify our template. 
 
 `ember install ember-route-action-helper`
 
@@ -254,7 +250,7 @@ Let us update the template's submit button with the save action:
 Now whatever the user types in the first input will be assigned to the deadline variable just like description. Now let's add a save action to the controller:
 
 ```
-<!--- controllers/application.js ---> 
+<!--- routes/application.js ---> 
 
 actions: {
     save(description, deadline) {
@@ -265,12 +261,12 @@ actions: {
     }
 ```
 
-This save method takes a description and deadline as arguments. A record is created on the store which takes the store, task, we pass the arguments as the second parameter and call save. 
+This save method takes a description and deadline as arguments. A record is created in the store which takes the store, task, we pass the arguments as the second parameter and call save. 
 
 While we're at it, let's add the delete functionality. 
 
 ```
-<!--- controllers/application.js ---> 
+<!--- routes/application.js ---> 
 
  delete(task) {
       task.deleteRecord();
@@ -283,13 +279,13 @@ This delete function takes a `task` as an argument and calls the `deleteRecord` 
 ```
 <!--- templates/application.hbs ---> 
 
- <button class="btn btn-danger remove" {{action 'delete' task}}><span class="glyphicon glyphicon-minus"></span> Remove</button>
+ <button class="btn btn-danger remove" {{route-action 'delete' task}}><span class="glyphicon glyphicon-minus"></span> Remove</button>
 ```
  
 
 ## filtering tasks
 
-We want to use those buttons that filter tasks based on their completion. We can use helpers again in the template to assign these actions to the buttons. The buttons were already included in the boilerplate so all you should be adding are the handlebars `{{}}` after the class. 
+We want to use those buttons that filter tasks based on their completion. We can use helpers again in the template to assign these actions to the buttons. The buttons were already included in the boilerplate so all you should be adding are the handlebars `{{}}` and actions after the class. 
 
 ```
 <!--- templates/application.hbs ---> 
@@ -317,7 +313,7 @@ showIncomplete() {
 }
 ```
 
-Before we can complete these action, we need to be able to mark a task as completed since they're incomplete by default. We can add a checkbox next to each task which when clicked, marks the task as complete. Before we add the checkbox, let's install `ember-one-way-controls` so that when the input changes, this data is not only reflected in the DOM but it triggers the update action so that the value is updated.
+Before we can complete these actions, we need to be able to mark a task as completed since they're incomplete by default. We can add a checkbox next to each task which when clicked, marks the task as complete. Before we add the checkbox, let's install the [ember-one-way-controls addon](https://github.com/DockYard/ember-one-way-controls) so that when the input changes, this data is not only reflected in the DOM but it triggers the update action so that the value is updated.
 
 `ember install ember-one-way-controls`
 
