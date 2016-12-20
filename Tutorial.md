@@ -1,6 +1,6 @@
 # ember-to-do-list
 
-This tutorial is intended for a 🌟 junior 🌟 who is new to Ember.js and would like to build a small application and get introduced to some ember addons. We will be building a to-do list that you can view based on whether the task is complete or incomplete and be able to delete or edit each task.
+This tutorial is intended for a 🌟  junior 🌟 who is new to Ember.js and would like to build a small application and get introduced to some ember addons. We will be building a to-do list that you can view based on whether the task is complete or incomplete and be able to delete or edit each task.
 
 If at some point you get stuck and want to have the functioning app locally on your machine, simply fork the repo, `cd` into that new directory and do a `npm i && bower i` to install the dependencies. Run `ember s` to build the app, now you should be able to view it by opening a new tab and going to `localhost: 4200`.
 
@@ -19,17 +19,19 @@ The nice thing about ember is that it generates files for you when you `ember ne
 ember new to-do-list
 ```
 
-Each page will have its own route, these routes are mapped in the router. In the router we'll refer to our default index route:
+Each page will have its own route, these routes are mapped in the router. In the router we would refer to our default index route as:
 
 ```
 <!--- app/router.js ---> 
 
 Router.map(function() {
-  this.route('/');
+  this.route('/index', {path: '/'});
 });
+
+Note: we don't need to generate an index route because it's already exists so instead of saying `'/index'` with a path of `'/'` we can just leave the router empty because it is implied as the index and it already exists. TL;DR: You can leave the router empty & not specify an index route because it's there already.
 ```
 
-Note: we don't need to generate an index route because it's already exists so instead of saying `'/index'` in the router we can just define it as `'/'` because it is implied as the index. So now if we visit `localhost: 4200` we should see our index page however we have no template. Let's generate that:
+So now if we visit `localhost: 4200` we should see our index page however we have no template. Let's generate that:
 
 `ember g template application`
 
@@ -73,7 +75,7 @@ Refresh the page and make sure the title `Ember To Do List` shows up.
 
 ## let's see some tasks
 
-We know that when we visit`'/'`- this is the index or application route. We should describe our model hook. We want to see some "to dos" or "tasks" in our app. We could add this data in our route but I'd like to use Ember-data and not just push objects onto an array. Instead I want to be able to edit and delete these tasks so it makes sense to move the data out of the route and into its own model:
+We know that when we visit`'/'`- this is the index (or application) route. We should describe our model hook. We want to see some "to dos" or "tasks" in our app. We could add this data in our route but I'd like to use Ember-data and not just push objects onto an array. Instead I want to be able to edit and delete these tasks so it makes sense to move the data out of the route and into its own model:
 
 `ember g model task`
 
@@ -366,7 +368,7 @@ The last bit of functionality will be editing a task and saving it. So let's add
  <button class="btn btn-danger remove" {{action 'delete' task}}><span class="glyphicon glyphicon-minus"></span> Remove</button>
 ```
 
-When the user clicks on Edit, I want to see the task's input fields with the current values as placeholders. To do this, I'm going to create a nested `edit` route that will take care of returning the selected task. 
+When the user clicks on Edit, I want to see the task's input fields with the current values as placeholders. To do this, I'm going to create a nested `edit` route that will take care of returning the selected task. I'm going to render this route within the current index page- this is why I'm choosing to create a nested route. This will be useful later on when I add a route transition ✨ magic.
 
 `ember g route edit`
 
@@ -382,7 +384,7 @@ Router.map(function() {
 
 In the router we are invoking a `map` method which defines what the URL will look like for that model. Here we are using a dynamic segment, `:id`,  so that we return that specific task and not all the tasks. Clicking edit will transition to this route and the URL will look something like `http://localhost:4200/edit/2`.
 
-The `edit` route should have a model hook that finds and returns the specific task.  Ember will extract the value of the dynamic segment `:id` from the URL and pass it to the model hook as an argument:
+The `edit` route should have a model hook that finds and returns the specific task.  Ember will extract the value of the dynamic segment `:id` from the URL and pass it to the model hook as an argument. How in the world is it doing that? Well `params` is an object that we have access to that contains information about the URL, in this case the given `id`.
 
 ```
 <!--- routes/edit.js ---> 
@@ -408,7 +410,7 @@ If we visit that URL we won't see anything because we haven't decorated the temp
   </form>
 ```
 
-Instead of going to a completely new page for the edit route, I'm going to render the edit template underneath the current list of tasks.
+Instead of going to a completely new page for the edit route, I'm going to render the edit template underneath the current list of tasks- as mentioned earlier, this is why we created a nested route. You render a nested route in the template using `{{outlet}`:
 
 ```
 <!--- templates/application.hbs --->
@@ -469,7 +471,7 @@ This part is optional but it's fun to personalize an app. I added a div undernea
 </div>
 ```
 
-Finally, I use an addon called liquid fire 🔥 to add some effects in between route transitions. First we install:
+Finally, I use an addon called [liquid-fire](https://github.com/ember-animation/liquid-fire) 🔥 to add some effects in between route transitions. First we install:
 
 `ember install liquid-fire`
 
