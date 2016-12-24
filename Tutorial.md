@@ -507,4 +507,27 @@ Lastly we change `{{outlet}}` to `{{liquid-outlet}}`.
   </div>
 ```
 
-💥 💥 Boom! We got some groovy effects. Pretty simple right? 
+💥 💥 Boom! We got some groovy effects. Pretty simple right? I hope you enjoyed this tutorial and if you have any questions, comments, concerns or you find a bug- feel free to file an issue or reach out to me on twitter @stefriera. 
+
+If you're not tired yet- below I'll explain how you can easily deploy your app!
+
+***
+
+## 🚀 deployment 
+
+I used [Pagefront](https://docs.pagefronthq.com/) which is AWESOME for deploying Ember apps. Why? Because it's straightforward and quick. In your terminal you'll have to install the Pagefront CLI and include the name of your app, I called mine `ember-todo`.
+
+```
+ember install ember-pagefront --app=YOUR_APP_NAME
+```
+
+You'll have to deploy so you can see your app on the Pagefront site. Run `ember deploy production`. 
+
+Navigate to apps or `https://dashboard.pagefronthq.com/apps` and click on the app. From here you'll click on `Settings` and click on `Add` under Custom Domains. Assuming you already have a domain provider, you'll provide a name and copy the code they provide. Sign in to your domain provider and go to your domain settings or details. 
+
+
+
+Here you'll have to add a record. I added a `CNAME` record with the host as `todo` and it points to code we copied from Pagefront, past this under `Value` and save it. That's all you'll have to do from the domain's end, so if you head back to Pagefront, you should see your app is still 'working'- this stage my take a while so just sit back and let it do its thing. When it's finished, it will have a green checkmark next to the name. If you'd like to check out the documentation for adding custom domains you can find it [here](https://docs.pagefronthq.com/guide/custom-domains.html).
+
+
+Here you can see that list of record types that you have. 
