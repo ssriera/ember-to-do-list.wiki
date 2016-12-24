@@ -521,13 +521,12 @@ I used [Pagefront](https://docs.pagefronthq.com/) which is AWESOME for deploying
 ember install ember-pagefront --app=YOUR_APP_NAME
 ```
 
-You'll have to deploy so you can see your app on the Pagefront site. Run `ember deploy production`. 
+If you have a custom domain you want your app to reside in then keep following the steps below, if not, your last step will be to run `ember deploy production` and visit the URL. 👌 
 
-Navigate to apps or `https://dashboard.pagefronthq.com/apps` and click on the app. From here you'll click on `Settings` and click on `Add` under Custom Domains. Assuming you already have a domain provider, you'll provide a name and copy the code they provide. Sign in to your domain provider and go to your domain settings or details. 
+Navigate to apps or `https://dashboard.pagefronthq.com/apps` and click on `Add` inside Custom Domains. Copy that code they provide and head over to your domain provider. Sign in to your domain provider and go to your domain settings or details- you should be able to see all your domain records. 
 
+Here you'll add a record. I added a `CNAME` record with the `host` as `todo` and it points to the code we copied from Pagefront, past this under `Value` and save it. That's all you'll have to do from the domain's end, so if you head back to Pagefront, you should see your app is still 'working'- this stage my take a while so just sit back and let it do its thing. 
 
+When it's finished, it will have a green checkmark next to the name. If you'd like to check out the documentation for adding custom domains you can find it [here](https://docs.pagefronthq.com/guide/custom-domains.html).
 
-Here you'll have to add a record. I added a `CNAME` record with the host as `todo` and it points to code we copied from Pagefront, past this under `Value` and save it. That's all you'll have to do from the domain's end, so if you head back to Pagefront, you should see your app is still 'working'- this stage my take a while so just sit back and let it do its thing. When it's finished, it will have a green checkmark next to the name. If you'd like to check out the documentation for adding custom domains you can find it [here](https://docs.pagefronthq.com/guide/custom-domains.html).
-
-
-Here you can see that list of record types that you have. 
+Lastly, to deploy the app, run in the terminal `ember deploy production`. Double check that the custom domain you provided sends you to the right place with your badass app.
